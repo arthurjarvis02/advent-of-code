@@ -1,10 +1,7 @@
 from solver import Solver
-import itertools
 
 class Day04Solver(Solver):
-
-    already_seen = []
-
+    
     def parse_input(self, lines):
         return [code[1:-1] for code in lines[0].split(" ")]
 
@@ -21,14 +18,12 @@ class Day04Solver(Solver):
             return number // int(button[1:])
         if "*" in button:
             return number * int(button[1:])
-        if button == "":
-            return number
 
         return int(str(number) + str(button))
 
     def get_possible_numbers(self, buttons, max_buttons=None):
 
-        possible_numbers = set([])
+        possible_numbers = set([0])
         start_numbers = set([0])
 
         round = 0
@@ -46,7 +41,6 @@ class Day04Solver(Solver):
             round +=1
 
         return possible_numbers
-
 
     def part1(self, buttons):
         return sum(self.get_possible_numbers(buttons, max_buttons=3))
