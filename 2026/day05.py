@@ -35,20 +35,13 @@ class Day04Solver(Solver):
 
         while len(start_numbers) != 0 and (max_buttons is None or round <= max_buttons):
 
-            next_numbers = set([])
-
-            for start_number in start_numbers:
-                for button in buttons:
-                    next_number = self.execute_button(button, start_number)
-
-                    if len(str(next_number)) > 4:
-                        continue
-
-                    next_numbers.add(next_number)
+            next_numbers = set(filter(
+                lambda num: len(str(num)) <= 4,
+                [self.execute_button(button, start_number) for button in buttons for start_number in start_numbers]
+            ))
 
             possible_numbers |= start_numbers
-            start_numbers |= next_numbers
-            start_numbers -= possible_numbers
+            start_numbers = next_numbers - possible_numbers
 
             round +=1
 
