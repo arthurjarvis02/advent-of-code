@@ -1,6 +1,6 @@
 from solver import Solver
 
-class Day04Solver(Solver):
+class Day05Solver(Solver):
     
     def parse_input(self, lines):
         return [code[1:-1] for code in lines[0].split(" ")]
@@ -49,4 +49,4 @@ class Day04Solver(Solver):
         return sum(self.get_possible_numbers(buttons))
 
 if __name__ == "__main__":
-    Day04Solver().run("resources/day05.txt")
+    Day05Solver().run("resources/day05.txt")
