@@ -1,6 +1,6 @@
 from solver import Solver
 
-class Day10Solver(Solver):
+class Day11Solver(Solver):
 
     def parse_input(self, lines):
         program = []
@@ -98,4 +98,4 @@ class Day10Solver(Solver):
         return sum([end - start for start, end in self.get_ranges_producing_ranges(program, [[2026, 2027]])])
 
 if __name__ == "__main__":
-    Day10Solver().run("resources/day10.txt")
+    Day11Solver().run("resources/day11.txt")
